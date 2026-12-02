@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ─── Base Obsidian Theme ────────────────────────────────── */
+body {
+  background-color: #050807;
+  color: #E8F5EE;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.font-mono {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Holographic Grid & Atmospheric Layers ─────────────── */
+.bg-holo-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 230, 118, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 230, 118, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-obsidian-glass {
+  background: linear-gradient(145deg, rgba(12, 21, 17, 0.85), rgba(5, 8, 7, 0.92));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ─── Metallic 3D Title Effect ───────────────────────────── */
+.text-metallic-3d {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #b8c4c2 42%,
+    #5f736d 60%,
+    #00e676 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(0, 230, 118, 0.22));
+}
+
+/* ─── Animated Scanning Line ─────────────────────────────── */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.5;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(400%);
+    opacity: 0;
+  }
+}
+
+.animate-scanline {
+  animation: scanline 6s linear infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* ─── Custom Emerald Scrollbar ───────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050807;
+}
+::-webkit-scrollbar-thumb {
+  background: #064E3B;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00E676;
+}
